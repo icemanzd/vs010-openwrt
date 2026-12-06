@@ -45,7 +45,8 @@ jobs:
         run: |
           cp ipq5018-vs010.dts openwrt/target/linux/qualcommax/dts/
           # ── 回移 Dosilicon DS35M1GA 闪存驱动（适配 6.18 + qpic opcode 0x84） ──
-          patch -d openwrt -p1 < patches/0001-dosilicon-ds35m1ga-618-qpic.patch
+          mkdir -p openwrt/target/linux/generic/pending-6.18
+          cp patches/0001-dosilicon-ds35m1ga-618-qpic.patch openwrt/target/linux/generic/pending-6.18/901-dosilicon-ds35m1ga.patch
           cd openwrt
           cat >> target/linux/qualcommax/image/ipq50xx.mk << 'MKEOF'
 
@@ -125,7 +126,17 @@ jobs:
       - name: Build OpenWrt
         run: |
           cd openwrt
+          set -o pipefail
           make -j$(nproc) V=s 2>&1 | tee build.log
+
+      - name: Verify firmware exists
+        run: |
+          if ! ls openwrt/bin/targets/qualcommax/ipq50xx/*vs010*factory.img >/dev/null 2>&1; then
+            echo "ERROR: factory.img was NOT produced - build failed!"
+            tail -60 openwrt/build.log
+            exit 1
+          fi
+          ls -lh openwrt/bin/targets/qualcommax/ipq50xx/*vs010*factory.img
 
       - name: Upload firmware
         uses: actions/upload-artifact@v4
