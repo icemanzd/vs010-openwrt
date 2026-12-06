@@ -63,7 +63,7 @@ jobs:
           	NAND_SIZE := 128m
           	IMAGES += factory.img
           	IMAGE/factory.img := append-ubi | qsdk-ipq-factory-nand
-          	DEVICE_PACKAGES := ath11k-firmware-ipq5018-qcn6122 \
+          DEVICE_PACKAGES := ath11k-firmware-ipq5018-qcn6122 \
           	luci \
           	luci-i18n-base-zh-cn \
           	luci-i18n-firewall-zh-cn \
@@ -71,9 +71,6 @@ jobs:
           	dropbear \
           	openssh-sftp-server \
           	dnsmasq-full \
-          	wireguard-tools \
-          	luci-proto-wireguard \
-          	kmod-wireguard \
           	curl \
           	wget-ssl
           endef
