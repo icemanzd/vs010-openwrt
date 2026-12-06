@@ -6,7 +6,9 @@
 +spinand-objs += dosilicon.o
 --- a/drivers/mtd/nand/spi/core.c
 +++ b/drivers/mtd/nand/spi/core.c
-@@ -1227,2 +1227,3 @@
+@@ -1226,3 +1226,5 @@
+ 
++extern const struct spinand_manufacturer dosilicon_spinand_manufacturer;
  static const struct spinand_manufacturer *spinand_manufacturers[] = {
  	&alliancememory_spinand_manufacturer,
 +	&dosilicon_spinand_manufacturer,
@@ -106,9 +108,3 @@ new file mode 100644
 +	.nchips = ARRAY_SIZE(dosilicon_spinand_table),
 +	.ops = &dosilicon_spinand_manuf_ops,
 +};
---- a/include/linux/mtd/spinand.h
-+++ b/include/linux/mtd/spinand.h
-@@ -354,2 +354,3 @@
- /* SPI NAND manufacturers */
- extern const struct spinand_manufacturer alliancememory_spinand_manufacturer;
-+extern const struct spinand_manufacturer dosilicon_spinand_manufacturer;
